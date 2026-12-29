@@ -5,12 +5,12 @@ The public gallery at [go.plotweaver.app/gallery](https://go.plotweaver.app/gall
 The gallery keeps no database and no keys. Approved builds come from the PlotWeaver gallery service, and the submit form sends new builds straight to it. The PlotWeaver team reviews each one before it shows.
 
 ```mermaid
-flowchart LR
-  B[Builder] -->|submit form, form data| S[(PlotWeaver gallery service)]
-  S -->|email| T[PlotWeaver team]
-  T -->|approve or reject| S
-  S -->|approved builds| G[This site: /gallery]
-  V[Visitor] --> G
+flowchart TD
+  B["Builder"] -- "sends a build" --> S[("PlotWeaver")]
+  S -- "email" --> T["PlotWeaver team"]
+  T -- "approves" --> S
+  S -- "approved builds" --> G["Gallery"]
+  V["Visitor"] --> G
 ```
 
 ## What's in it
