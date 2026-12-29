@@ -1,0 +1,36 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/l/plotweaver-devto",
+      "destination": "https://app.plotweaver.app/sign-up?utm_source=devto&utm_medium=article&pw_ref=plotweaver-devto",
+      "permanent": false
+    },
+    {
+      "source": "/l/plotweaver-devto-2",
+      "destination": "https://app.plotweaver.app/sign-up?utm_source=devto&utm_medium=article&pw_ref=plotweaver-devto-2",
+      "permanent": false
+    },
+    {
+      "source": "/l/hackathon-kickoff-x",
+      "destination": "https://plotweaver.app/?utm_source=x&utm_medium=event&utm_campaign=hackathon-2027&utm_content=hackathon-kickoff&pw_ref=hackathon-kickoff-x",
+      "permanent": false
+    },
+    {
+      "source": "/l/:slug*",
+      "destination": "https://plotweaver.app",
+      "permanent": false
+    },
+    {
+      "source": "/((?!gallery$|gallery/|assets/|favicon\\.svg$|favicon\\.ico$|apple-touch-icon\\.png$|robots\\.txt$).*)",
+      "destination": "https://plotweaver.app",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/gallery", "destination": "/index.html" },
+    { "source": "/gallery/:path*", "destination": "/index.html" }
+  ]
+}
