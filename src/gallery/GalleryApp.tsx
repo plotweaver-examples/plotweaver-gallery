@@ -8,6 +8,7 @@ import {
   LIMITS,
   PICTURE_TYPES,
   cleanUrl,
+  countBuild,
   kindLabel,
   kindTitle,
   languageLabel,
@@ -268,6 +269,12 @@ function Detail() {
     window.scrollTo(0, 0);
   }, [slug]);
 
+  // One view per build page that opens, counted by PlotWeaver.
+  const buildId = build?.id ?? "";
+  useEffect(() => {
+    if (buildId) countBuild(buildId, "view");
+  }, [buildId]);
+
   if (state.status === "loading") return <main className="gx-detail" aria-busy="true"><div className="gx-detail-shot gx-ghost" /></main>;
   if (!build)
     return (
@@ -297,7 +304,7 @@ function Detail() {
           <p className="gx-detail-by">By {builder}</p>
         </div>
         <div className="gx-row gx-detail-actions">
-          <a className="gx-btn gx-btn-lime gx-btn-big" href={build.url} target="_blank" rel="noopener">Try it live</a>
+          <a className="gx-btn gx-btn-lime gx-btn-big" href={build.url} target="_blank" rel="noopener" onClick={() => countBuild(build.id, "try")}>Try it live</a>
         </div>
       </header>
 

@@ -161,6 +161,19 @@ export async function sendBuild(form: FormData): Promise<void> {
   if (!res.ok) throw new Error(await refusal(res));
 }
 
+/**
+ * Counts a view of a build's page, or a press of "Try it live". PlotWeaver
+ * counts each person once a day per build. No key, no cookies, no body.
+ */
+export function countBuild(id: string, what: "view" | "try"): void {
+  if (!id) return;
+  try {
+    navigator.sendBeacon(`${BUILDS_URL}/${encodeURIComponent(id)}/${what}`);
+  } catch {
+    // A blocked beacon only means one count is missed.
+  }
+}
+
 /** A public https address, or null. */
 export function cleanUrl(value: string): string | null {
   const raw = value.trim();

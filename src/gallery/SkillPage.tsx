@@ -28,8 +28,8 @@ const WHY = [
     text: "People say \u201cẸ kú àárọ̀, I want to check my balance\u201d in one breath. PlotWeaver hears the whole sentence, so the app understands it the way it was said.",
   },
   {
-    title: "The traps, already handled",
-    text: "One-word translations that go wrong, prices that change when translated, a Pidgin \u201cI\u201d read out as \u201ce\u201d. The skill knows each one and works around it in the first version.",
+    title: "Made to sound natural",
+    text: "The skill writes full sentences, keeps prices and names as they are, and checks each recording before you use it.",
   },
 ];
 
