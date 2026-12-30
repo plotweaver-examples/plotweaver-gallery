@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 // The page for the PlotWeaver Voice skill: what it is, why it helps, how it
 // works, how to add it to Claude, Claude Code or Codex, and prompts to start with.
 
-const ZIP = "/gallery/plotweaver-voice-apps.zip";
+const ZIP = "/plotweaver-voice-apps.zip";
 const REPO = "https://github.com/plotweaver-examples/plotweaver-voice";
 const SKILLS_PAGE = "https://claude.ai/customize/skills";
 const KEY_URL = "https://app.plotweaver.app";
@@ -192,8 +192,8 @@ export function SkillPage() {
           <p>Put it in the gallery so other people can try it, and see what everyone else has made with PlotWeaver.</p>
         </div>
         <div className="gx-row">
-          <Link className="gx-btn gx-btn-lime" to="/gallery/submit">Submit your build</Link>
-          <Link className="gx-btn gx-btn-ghost" to="/gallery">See the gallery</Link>
+          <Link className="gx-btn gx-btn-lime" to="/submit">Submit your build</Link>
+          <Link className="gx-btn gx-btn-ghost" to="/">See the gallery</Link>
         </div>
       </section>
     </main>

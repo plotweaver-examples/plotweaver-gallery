@@ -20,10 +20,10 @@ import { SkillPage } from "./SkillPage";
 import { Voiceprint } from "./Voiceprint";
 import "./gallery.css";
 
-// The public gallery at go.plotweaver.app/gallery. No sign-in, no database:
+// The public gallery at gallery.plotweaver.app. No sign-in, no database:
 // builds come from PlotWeaver and new ones go to PlotWeaver for review.
 
-const SITE = "https://go.plotweaver.app/gallery";
+const SITE = "https://gallery.plotweaver.app";
 
 function useTitle(title: string) {
   useEffect(() => {
@@ -34,13 +34,13 @@ function useTitle(title: string) {
 function TopBar() {
   return (
     <header className="gx-top">
-      <Link to="/gallery" className="gx-brand">
+      <Link to="/" className="gx-brand">
         <PlotWeaverLogo className="gx-logo" />
         <span className="gx-brand-name">Gallery</span>
       </Link>
       <nav className="gx-top-links">
-        <Link to="/gallery/skill">Build your own</Link>
-        <Link to="/gallery/submit" className="gx-btn gx-btn-ink">Submit your build</Link>
+        <Link to="/skill">Build your own</Link>
+        <Link to="/submit" className="gx-btn gx-btn-ink">Submit your build</Link>
       </nav>
     </header>
   );
@@ -49,7 +49,7 @@ function TopBar() {
 function Footer() {
   return (
     <footer className="gx-foot">
-      <p>Built something with PlotWeaver? <Link to="/gallery/submit">Put it in the gallery.</Link></p>
+      <p>Built something with PlotWeaver? <Link to="/submit">Put it in the gallery.</Link></p>
       <p className="gx-muted">Listings are checked by the PlotWeaver team before they show here.</p>
     </footer>
   );
@@ -60,10 +60,10 @@ export function GalleryApp() {
     <div className="gx">
       <TopBar />
       <Routes>
-        <Route path="/gallery" element={<Browse />} />
-        <Route path="/gallery/submit" element={<Submit />} />
-        <Route path="/gallery/skill" element={<SkillPage />} />
-        <Route path="/gallery/:slug" element={<Detail />} />
+        <Route path="/" element={<Browse />} />
+        <Route path="/submit" element={<Submit />} />
+        <Route path="/skill" element={<SkillPage />} />
+        <Route path="/:slug" element={<Detail />} />
         <Route path="*" element={<Browse />} />
       </Routes>
       <Footer />
@@ -158,7 +158,7 @@ function Browse() {
                 <div className="gx-empty">
                   <h2>Nothing here yet</h2>
                   <p>Yours could be the first.</p>
-                  <Link className="gx-btn gx-btn-lime" to="/gallery/submit">Submit your build</Link>
+                  <Link className="gx-btn gx-btn-lime" to="/submit">Submit your build</Link>
                 </div>
               ) : (
                 <div className="gx-grid">{shown.map((b) => <BuildCard key={b.id || b.slug} build={b} />)}</div>
@@ -226,7 +226,7 @@ function BuildCard({ build, still, large }: { build: CardData; still?: boolean; 
     </>
   );
   const cls = `gx-card${large ? " gx-card-large" : ""}`;
-  return still ? <div className={cls}>{inner}</div> : <Link to={`/gallery/${build.slug}`} className={cls}>{inner}</Link>;
+  return still ? <div className={cls}>{inner}</div> : <Link to={`/${build.slug}`} className={cls}>{inner}</Link>;
 }
 
 function Empty() {
@@ -235,8 +235,8 @@ function Empty() {
       <h2>The first builds go here</h2>
       <p>Build a game, an app or a voice agent that talks with PlotWeaver, and it can be one of the first in the gallery.</p>
       <div className="gx-row">
-        <Link className="gx-btn gx-btn-lime" to="/gallery/submit">Submit your build</Link>
-        <Link className="gx-btn" to="/gallery/skill">Build one with Claude or Codex</Link>
+        <Link className="gx-btn gx-btn-lime" to="/submit">Submit your build</Link>
+        <Link className="gx-btn" to="/skill">Build one with Claude or Codex</Link>
       </div>
     </div>
   );
@@ -250,8 +250,8 @@ function BuildYourOwn() {
         <p>If it uses PlotWeaver to speak or listen, submit it. Haven't built one yet? Add the free PlotWeaver skill to Claude or Codex, describe what you want, and the agent builds it with you.</p>
       </div>
       <div className="gx-row">
-        <Link className="gx-btn gx-btn-lime" to="/gallery/submit">Submit your build</Link>
-        <Link className="gx-btn gx-btn-ghost" to="/gallery/skill">Get the skill</Link>
+        <Link className="gx-btn gx-btn-lime" to="/submit">Submit your build</Link>
+        <Link className="gx-btn gx-btn-ghost" to="/skill">Get the skill</Link>
       </div>
     </section>
   );
@@ -282,7 +282,7 @@ function Detail() {
         <div className="gx-empty">
           <h2>That build isn't here</h2>
           <p>{state.status === "failed" ? "The gallery didn't load. Check your connection, then load the page again." : "It may still be waiting for review, or the link has a typo."}</p>
-          <Link className="gx-btn gx-btn-lime" to="/gallery">See the gallery</Link>
+          <Link className="gx-btn gx-btn-lime" to="/">See the gallery</Link>
         </div>
       </main>
     );
@@ -296,7 +296,7 @@ function Detail() {
 
   return (
     <main className="gx-detail">
-      <Link to="/gallery" className="gx-back">All builds</Link>
+      <Link to="/" className="gx-back">All builds</Link>
       <header className="gx-detail-head">
         <div className="gx-detail-title">
           <span className="gx-detail-tags"><span className="gx-kind">{kindLabel(build.kind)}</span>{build.featured && <span className="gx-badge pick">Pick of the week</span>}</span>
@@ -448,7 +448,7 @@ function Submit() {
           <h2>Your build is in</h2>
           <p>The PlotWeaver team checks every build before it shows in the gallery. Once it's approved, it appears here with its own page you can share.</p>
           <div className="gx-row">
-            <button className="gx-btn gx-btn-lime" onClick={() => navigate("/gallery")}>See the gallery</button>
+            <button className="gx-btn gx-btn-lime" onClick={() => navigate("/")}>See the gallery</button>
             <button className="gx-btn" onClick={() => { setForm(EMPTY); setFile(null); setAgreed(false); setDone(false); }}>Submit another</button>
           </div>
         </div>
@@ -459,7 +459,7 @@ function Submit() {
 
   return (
     <main className="gx-submit">
-      <Link to="/gallery" className="gx-back">All builds</Link>
+      <Link to="/" className="gx-back">All builds</Link>
       <header className="gx-submit-head">
         <h1>Submit your build</h1>
         <p className="gx-lede">Built something that speaks or listens with PlotWeaver? A polished app, a weekend game or an open-source demo all count. The PlotWeaver team checks every build before it shows in the gallery.</p>

@@ -24,13 +24,65 @@
       "permanent": false
     },
     {
-      "source": "/((?!gallery$|gallery/|assets/|favicon\\.svg$|favicon\\.ico$|apple-touch-icon\\.png$|robots\\.txt$).*)",
+      "source": "/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "go.plotweaver.app"
+        }
+      ],
+      "destination": "https://gallery.plotweaver.app/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "go.plotweaver.app"
+        }
+      ],
+      "destination": "https://gallery.plotweaver.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "go.plotweaver.app"
+        }
+      ],
       "destination": "https://plotweaver.app",
       "permanent": false
+    },
+    {
+      "source": "/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "gallery.plotweaver.app"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "gallery.plotweaver.app"
+        }
+      ],
+      "destination": "/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
-    { "source": "/gallery", "destination": "/index.html" },
-    { "source": "/gallery/:path*", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

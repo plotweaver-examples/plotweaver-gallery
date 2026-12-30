@@ -1,6 +1,6 @@
 # PlotWeaver Gallery
 
-The public gallery at [go.plotweaver.app/gallery](https://go.plotweaver.app/gallery): games, apps and agents that speak and understand Pidgin, Yorùbá, Hausa, Igbo and English, built with PlotWeaver. It also holds the page for the free PlotWeaver Voice skill and the `go.plotweaver.app/l/...` short links.
+The public gallery at [gallery.plotweaver.app](https://gallery.plotweaver.app): games, apps and agents that speak and understand Pidgin, Yorùbá, Hausa, Igbo and English, built with PlotWeaver. It also holds the page for the free PlotWeaver Voice skill. The same project answers go.plotweaver.app, where the `/l/...` short links keep working and `go.plotweaver.app/gallery` opens gallery.plotweaver.app.
 
 The gallery keeps no database and no keys. Approved builds come from the PlotWeaver gallery service, and the submit form sends new builds straight to it. The PlotWeaver team reviews each one before it shows.
 
@@ -17,10 +17,10 @@ flowchart TD
 
 | Path | What it is |
 | --- | --- |
-| `/gallery` | Every approved build: the pick of the week and the newest first, then by kind, with filters for kind and language |
-| `/gallery/<name>` | One build's page, from its name, for example `/gallery/who-sabi` |
-| `/gallery/submit` | The form to send a build for review |
-| `/gallery/skill` | The PlotWeaver Voice skill page, with the skill's zip |
+| `/` | Every approved build: the pick of the week and the newest first, then by kind, with filters for kind and language |
+| `/<name>` | One build's page, from its name, for example `/who-sabi` |
+| `/submit` | The form to send a build for review |
+| `/skill` | The PlotWeaver Voice skill page, with the skill's zip |
 | `/l/<name>` | Short links, as redirects in `vercel.json` |
 
 Any other address goes to [plotweaver.app](https://plotweaver.app).
@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/gallery. It reads the live gallery service, so the builds you see are the real ones.
+Then open http://localhost:5173. It reads the live gallery service, so the builds you see are the real ones.
 
 `npm run build` checks the types and writes the site to `dist`.
 
