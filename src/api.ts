@@ -174,6 +174,15 @@ export function countBuild(id: string, what: "view" | "try"): void {
   }
 }
 
+/** Counts a press of "Download the skill", the same way: each person once a day, no cookies, no body. */
+export function countSkillDownload(skill: string): void {
+  try {
+    navigator.sendBeacon(`${BUILDS_URL.replace(/builds$/, "skills")}/${encodeURIComponent(skill)}/download`);
+  } catch {
+    // A blocked beacon only means one count is missed.
+  }
+}
+
 /** A public https address, or null. */
 export function cleanUrl(value: string): string | null {
   const raw = value.trim();

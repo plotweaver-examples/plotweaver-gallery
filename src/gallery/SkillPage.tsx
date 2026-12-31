@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { countSkillDownload } from "../api";
 
 // The page for the PlotWeaver Voice skill: what it is, why it helps, how it
 // works, how to add it to Claude, Claude Code or Codex, and prompts to start with.
@@ -73,7 +74,7 @@ export function SkillPage() {
             PlotWeaver Voice is a free skill for Claude and Codex. Describe a game, an app or a voice agent, and the agent builds it to speak and understand Yorùbá, Hausa, Igbo, Pidgin and Nigerian English, tests how it sounds, and puts it online.
           </p>
           <div className="gx-row" style={{ marginTop: 24 }}>
-            <a className="gx-btn gx-btn-lime gx-btn-big" href={ZIP} download>Download the skill</a>
+            <a className="gx-btn gx-btn-lime gx-btn-big" href={ZIP} download onClick={() => countSkillDownload("plotweaver-voice")}>Download the skill</a>
             <a className="gx-btn gx-btn-big" href={REPO} target="_blank" rel="noreferrer">See it on GitHub</a>
           </div>
           <ul className="gx-skill-facts">
