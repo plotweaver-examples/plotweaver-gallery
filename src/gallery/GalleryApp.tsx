@@ -15,6 +15,7 @@ import {
   sendBuild,
   useBuilds,
 } from "../api";
+import { shareText } from "../share";
 import { PlotWeaverLogo } from "../brand/plotweaver-brand";
 import { SkillPage } from "./SkillPage";
 import { Voiceprint } from "./Voiceprint";
@@ -289,7 +290,7 @@ function Detail() {
 
   const builds = state.status === "ready" ? state.builds : [];
   const related = [...builds.filter((b) => b !== build && b.kind === build.kind), ...builds.filter((b) => b !== build && b.kind !== build.kind)].slice(0, 3);
-  const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(`${build.name}\n\nBuilt with @plotweaver`)}&url=${encodeURIComponent(`${SITE}/${build.slug}`)}`;
+  const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText(build))}&url=${encodeURIComponent(`${SITE}/${build.slug}`)}`;
   const builder = build.builderLink
     ? <a href={build.builderLink} target="_blank" rel="noreferrer">{build.builderName}</a>
     : build.builderName;
