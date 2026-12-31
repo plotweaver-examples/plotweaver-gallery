@@ -1,5 +1,6 @@
 /* Page basics. The gallery's own look is in gallery/gallery.css. */
 :root {
+  color-scheme: only light;
   --display: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
   --body: "Outfit", system-ui, sans-serif;
   --local: "Inter", "Outfit", system-ui, sans-serif;
@@ -7,7 +8,6 @@
 * { box-sizing: border-box; }
 html, body, #root { min-height: 100%; }
 body { margin: 0; font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; background: #fafaf9; }
-@media (prefers-color-scheme: dark) { body { background: #061113; } }
 /* Yorùbá, Hausa, Igbo and Pidgin need marks that Outfit doesn't draw well. */
 :lang(yo), :lang(ha), :lang(ig), :lang(pcm) { font-family: var(--local); }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0; }

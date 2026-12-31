@@ -1,5 +1,5 @@
 /* The public gallery, following "How a PlotWeaver page should look".
-   Page, ink, grey, line, lime (one main button per section only), teal for small accents, dark for the dark page.
+   Page, ink, grey, line, lime (one main button per section only), teal for small accents.
    Bricolage for big headings at normal weight, Outfit for the rest, Space Grotesk for numbers. */
 .gx {
   --gx-paper: #fafaf9;     /* the page */
@@ -18,7 +18,7 @@
   --gx-pad: clamp(16px, 4vw, 56px);
   --gx-r-btn: 10px;
   --gx-r-tag: 6px;
-  color-scheme: light;
+  color-scheme: only light;
   min-height: 100%;
   background: var(--gx-paper);
   color: var(--gx-ink);
@@ -369,27 +369,6 @@
 }
 @media (max-width: 380px) {
   .gx-brand span:last-child { display: none; }
-}
-
-/* Dark page: the same layout on PlotWeaver's dark. Lime still marks only the main button. */
-@media (prefers-color-scheme: dark) {
-  .gx {
-    --gx-paper: #061113;
-    --gx-white: #0a1c1f;
-    --gx-ink: #fafaf9;
-    --gx-ink-2: #b6c3c4;
-    --gx-grey: #9eb0b2;
-    --gx-line: #1b3034;
-    --gx-panel: #0b3a3e;
-    --gx-on-panel: #fafaf9;
-    --gx-error: #ff8a7a;
-    color-scheme: dark;
-  }
-  .gx :focus-visible { outline-color: #9eb0b2; }
-  .gx-btn-ink:hover { background: #e3e9ea; border-color: #e3e9ea; color: #0a1c1f; }
-  .gx-badge.own { background: #fafaf9; border-color: #fafaf9; color: #0a1c1f; }
-  .gx-badge.pick { background: transparent; border-color: rgba(250, 250, 249, 0.55); }
-  .gx-hero-voice i:nth-child(n + 22):nth-child(-n + 34) { background: #6aa9ad; }
 }
 
 /* Card descriptions run to two lines; the full text is on the build's page. */
